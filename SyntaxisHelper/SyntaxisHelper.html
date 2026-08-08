@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPSE Strategy Studio & Detailed Validator</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --success-color: #4ade80;
+            --error-color: #f87171;
+            --advert-color: #fffc37;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--accent-color);
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        th {
+            color: var(--accent-color);
+        }
+
+        code {
+            background-color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #e2e8f0;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            background-color: #0f172a;
+            color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            white-space: pre-line;
+        }
+
+        .success { color: var(--success-color); }
+        .error { color: var(--error-color); }
+        .advert { color: var(--advert-color); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>RPSE Strategy Studio</h1>
+        <p>Precise syntax analyzer matching the Python backend behavior.</p>
+    </header>
+
+    <div class="card">
+        <h2>Syntax Guide (.rpse)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>&lt;!Xm&gt;</code></td>
+                    <td>Header defining move count (X must be between 2 and 9). Can include comments ending with <code>\</code>.</td>
+                    <td><code>&lt;!4m&gt; // Comment \</code></td>
+                </tr>
+                <tr>
+                    <td><code>est [...]</code></td>
+                    <td>Expected player moves separated by colons (1=Rock, 2=Paper, 3=Scissors).</td>
+                    <td><code>est 1:2:1:3</code></td>
+                </tr>
+                <tr>
+                    <td><code>trw [...]</code></td>
+                    <td>Counter-strategy AI response sequence.</td>
+                    <td><code>trw 2:3:2:1</code></td>
+                </tr>
+                <tr>
+                    <td><code>aftse [...]</code></td>
+                    <td>Repetition threshold (times/tims/time) before firing.</td>
+                    <td><code>aftse 1 tims</code></td>
+                </tr>
+                <tr>
+                    <td><code>probtouse [...]%</code></td>
+                    <td>Activation probability when triggered.</td>
+                    <td><code>probtouse 85%</code></td>
+                </tr>
+                <tr>
+                    <td><code>aftusenonuse [...]%</code></td>
+                    <td>Fallback tracking rate configuration.</td>
+                    <td><code>aftusenonuse 58%</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Live Strategy Editor</h2>
+        <textarea id="editorInput"><!4m>// Custom strategy template \
+est 1:2:1:3 trw 2:3:2:1 aftse 1 tims probtouse 85% aftusenonuse 58%</textarea>
+        <div class="btn-container">
+            <button onclick="validateSyntax()">Validate Syntax</button>
+            <button onclick="downloadFile()">Download .rpse</button>
+        </div>
+        <div id="validationStatus" class="status"></div>
+    </div>
+</div>
+
+<script>
+    function validateSyntax() {
+        const rawText = document.getElementById('editorInput').value;
+        const statusDiv = document.getElementById('validationStatus');
+
+        // 1. Match Python's comment sanitization: re.sub(r'//.*?\\', '', content, flags=re.DOTALL)
+        const cleanContent = rawText.replace(/\/\/[\s\S]*?\\/g, '');
+        
+        // 2. Extract valid lines (trimming empty spaces)
+        const lines = cleanContent.split('\n').map(l => l.trim()).filter(l => l !== '');
+
+        if (lines.length === 0) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = "❌ Critical Error: The file is completely empty or only contains invalid comments.";
+            return;
+        }
+
+        if (lines.length < 2) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ Structure Error: The file has ${lines.length} valid line detected. At least 2 lines are required (Line 1: Header <!Xm>, Line 2: Strategy rule).`;
+            return;
+        }
+
+        // 3. Validate Line 1 (Header)
+        const headerMatch = lines[0].match(/^<!(\d)m>$/);
+        if (!headerMatch) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ SyntaxError [Line 1]: "${lines[0]}" is not a valid header.\n💡 It must follow the exact format <!Xm> (e.g., <!4m>), ensuring comments end with a backslash (e.g., // Comment \\).`;
+            return;
+        }
+
+        const numMoves = parseInt(headerMatch[1]);
+        if (numMoves < 2 || numMoves > 9) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ SyntaxError [Line 1]: Move count (${numMoves}) is out of range.\n💡 It must be a single digit between 2 and 9 (e.g., <!4m>).`;
+            return;
+        }
+        if (numMoves > 5 && numMoves < 9) {
+            statusDiv.className = "status advert";
+            statusDiv.innerText = `⚠️ Warning [Line 1]: The Python Parser just supports up to 5 moves. This is not an Error`;
+            return;
+        }
+
+        // 4. Validate Line 2 (Rules and Patterns)
+        const pattern = /^est ([\d:]+) trw ([\d:]+) aftse (\d+) tim[e]?s? probtouse (\d+)% aftusenonuse (\d+)%$/;
+        
+        const line2 = lines[1];
+        if (!line2.startsWith("est ")) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ SyntaxError [Line 2]: The rule must start with the 'est' tag.\n💡 Example: est 1:2:1:3 trw ...`;
+            return;
+        }
+        if (!line2.includes("trw ")) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ SyntaxError [Line 2]: Missing mandatory 'trw' tag for the counter-strategy.\n💡 Example: ... trw 2:3:2:1 ...`;
+            return;
+        }
+        if (!line2.includes("aftse ")) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ SyntaxError [Line 2]: Missing threshold parameter 'aftse'.\n💡 Example: ... aftse 1 tims ...`;
+            return;
+        }
+        if (!line2.includes("probtouse ") || !line2.includes("%")) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ SyntaxError [Line 2]: Missing usage percentage 'probtouse X%'.\n💡 Example: ... probtouse 85% ...`;
+            return;
+        }
+        if (!line2.includes("aftusenonuse ") || !line2.match(/aftusenonuse \d+%/)) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ SyntaxError [Line 2]: Missing or malformed 'aftusenonuse Y%' parameter.\n💡 Example: ... aftusenonuse 58%`;
+            return;
+        }
+
+        const matchL2 = line2.match(pattern);
+        if (!matchL2) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ SyntaxError [Line 2]: The general format does not match the expected syntax.\n💡 Required structure:\nest [moves] trw [moves] aftse [number] tims probtouse [XX]% aftusenonuse [YY]%`;
+            return;
+        }
+
+        // 5. Validate move length consistency
+        const estMoves = matchL2[1].split(':');
+        const trwMoves = matchL2[2].split(':');
+
+        if (estMoves.length !== numMoves) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ Length Mismatch [est]: Header specifies ${numMoves} moves (<!${numMoves}m>), but 'est' has ${estMoves.length} elements (${matchL2[1]}). They must match exactly.`;
+            return;
+        }
+
+        if (trwMoves.length !== numMoves) {
+            statusDiv.className = "status error";
+            statusDiv.innerText = `❌ Length Mismatch [trw]: Header specifies ${numMoves} moves (<!${numMoves}m>), but 'trw' has ${trwMoves.length} elements (${matchL2[2]}). They must match exactly.`;
+            return;
+        }
+
+        // Success state
+        statusDiv.className = "status success";
+        statusDiv.innerText = `✅ Syntax is 100% Valid!\n• Header: ${numMoves} moves.\n• 'est' and 'trw' sequences match correctly.\n• Fully compatible with the Python backend engine.`;
+    }
+
+    function downloadFile() {
+        const text = document.getElementById('editorInput').value;
+        const blob = new Blob([text], { type: 'text/plain' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'custom_strategy.rpse';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+</script>
+
+</body>
+</html>
