@@ -1,4 +1,4 @@
-# 🤖 PPT-Link: Adaptative AI trained to play Rock Paper Scissors
+#  PPT-Link: Adaptative AI trained to play Rock Paper Scissors
 
 **PPT-Link**  is an advanced game theory engine developed entirely in Python and compiled into a standalone executable (.exe) for Windows.
 Unlike commercial language models (such as ChatGPT or Google engines), which lack real randomness and collapse predictably in sequential sequences (like the regressive "3, 2, 1" pattern or the "1, 2, 3"),
